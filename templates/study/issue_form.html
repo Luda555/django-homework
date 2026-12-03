@@ -1,0 +1,16 @@
+
+{% if issue %}
+    <h1>Редагувати задачу</h1>
+{% else %}
+    <h1>Створити задачу</h1>
+{% endif %}
+
+<form method="post">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">Зберегти</button>
+</form>
+
+<a href="{% url 'issue_list' %}">Назад до списку</a>

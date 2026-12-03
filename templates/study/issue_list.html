@@ -1,0 +1,40 @@
+
+<h1>Менеджер задач</h1>
+
+<a href="{% url 'issue_create' %}">Створити задачу</a>
+
+<h2>Пошук і фільтрація</h2>
+
+<form method="get">
+    <input
+        type="text"
+        name="search"
+        placeholder="Пошук за назвою"
+        value="{{ request.GET.search }}"
+    >
+
+    <select name="status">
+        <option value="">Усі статуси</option>
+        <option value="open">Відкрито</option>
+        <option value="in_progress">У процесі</option>
+        <option value="closed">Закрито</option>
+    </select>
+
+    <button type="submit">Знайти</button>
+</form>
+
+<h2>Список задач</h2>
+
+<ul>
+    {% for issue in issues %}
+        <li>
+            <a href="{% url 'issue_detail' issue.id %}">
+                {{ issue.title }}
+            </a>
+            — {{ issue.get_status_display }}
+            — {{ issue.get_priority_display }}
+        </li>
+    {% empty %}
+        <li>Задач поки немає.</li>
+    {% endfor %}
+</ul>

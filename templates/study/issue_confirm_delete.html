@@ -1,0 +1,11 @@
+
+<h1>Видалити задачу?</h1>
+
+<p>Ти справді хочеш видалити задачу "{{ issue.title }}"?</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Так, видалити</button>
+</form>
+
+<a href="{% url 'issue_detail' issue.id %}">Скасувати</a>

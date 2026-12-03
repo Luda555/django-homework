@@ -1,0 +1,33 @@
+
+<h1>{{ issue.title }}</h1>
+
+<p><strong>Опис:</strong> {{ issue.description }}</p>
+<p><strong>Тип:</strong> {{ issue.get_issue_type_display }}</p>
+<p><strong>Пріоритет:</strong> {{ issue.get_priority_display }}</p>
+<p><strong>Статус:</strong> {{ issue.get_status_display }}</p>
+<p><strong>Автор:</strong> {{ issue.author }}</p>
+<p><strong>Виконавець:</strong> {{ issue.assigned_to }}</p>
+<p><strong>Дедлайн:</strong> {{ issue.deadline }}</p>
+
+<a href="{% url 'issue_update' issue.id %}">Редагувати</a>
+<a href="{% url 'issue_delete' issue.id %}">Видалити</a>
+
+<hr>
+
+<h2>Коментарі</h2>
+
+{% for comment in comments %}
+    <p>{{ comment.author }}: {{ comment.content }}</p>
+{% empty %}
+    <p>Коментарів поки немає.</p>
+{% endfor %}
+
+<h3>Додати коментар</h3>
+
+<form method="post" action="{% url 'comment_create' issue.id %}">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Додати</button>
+</form>
+
+<a href="{% url 'issue_list' %}">Назад до списку</a>

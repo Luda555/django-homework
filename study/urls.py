@@ -1,7 +1,12 @@
+
 from django.urls import path
-from study import views
+from . import views
 
 urlpatterns = [
-    path('', views.home, name='home'),
-    path("about/", views.about, name="about"),
+    path("issues/", views.issue_list, name="issue_list"),
+    path("issues/create/", views.issue_create, name="issue_create"),
+    path("issues/<int:issue_id>/", views.issue_detail, name="issue_detail"),
+    path("issues/<int:issue_id>/edit/", views.issue_update, name="issue_update"),
+    path("issues/<int:issue_id>/delete/", views.issue_delete, name="issue_delete"),
+    path("issues/<int:issue_id>/comment/", views.comment_create, name="comment_create"),
 ]
