@@ -2,6 +2,8 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
+from django.contrib.auth.forms import UserCreationForm
+from django.core.exceptions import PermissionDenied
 
 from .models import Issue, Comment
 from .forms import IssueForm, CommentForm
@@ -77,8 +79,8 @@ def issue_update(request, issue_id):
 def issue_delete(request, issue_id):
     issue = get_object_or_404(Issue, id=issue_id)
 
-    if issue.author != request.user and not request.user.is_staff:
-        return redirect("issue_list")
+    if issue.author != request.user:
+        raise PermissionDenied("Доступ заборонено.")
 
     if request.method == "POST":
         issue.delete()
@@ -106,3 +108,22 @@ def comment_create(request, issue_id):
             messages.success(request, "Коментар додано!")
 
     return redirect("issue_detail", issue_id=issue.id)
+
+def register(request):
+    if request.method == "POST":
+        form = UserCreationForm(request.POST)
+
+        if form.is_valid():
+            form.save()
+            return redirect("login")
+    else:
+        form = UserCreationForm()
+
+    return render(request, "registration/register.html", {
+        "form": form
+    })
+
+
+@login_required
+def profile(request):
+    return render(request, "study/profile.html")

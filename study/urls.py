@@ -9,4 +9,6 @@ urlpatterns = [
     path("issues/<int:issue_id>/edit/", views.issue_update, name="issue_update"),
     path("issues/<int:issue_id>/delete/", views.issue_delete, name="issue_delete"),
     path("issues/<int:issue_id>/comment/", views.comment_create, name="comment_create"),
+    path("register/", views.register, name="register"),
+    path("profile/", views.profile, name="profile"),
 ]

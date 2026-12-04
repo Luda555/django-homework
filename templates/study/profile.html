@@ -1,0 +1,8 @@
+{% include "navigation.html" %}
+<h1>Мій профіль</h1>
+
+<p>Ім'я користувача: {{ request.user.username }}</p>
+<p>Email: {{ request.user.email }}</p>
+<p>Дата реєстрації: {{ request.user.date_joined }}</p>
+
+<a href="{% url 'issue_list' %}">На головну</a>
