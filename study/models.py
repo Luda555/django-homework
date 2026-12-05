@@ -63,3 +63,10 @@ class Comment(models.Model):
     def __str__(self):
         return f"Comment for {self.issue.title}"
 
+class Tag(models.Model):
+    name = models.CharField(max_length=100, unique=True)
+    description = models.CharField(max_length=255, blank=True)
+
+    def __str__(self):
+        return self.name
+
