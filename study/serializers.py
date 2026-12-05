@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import Issue, Comment
+from .models import Issue, Comment, Tag
 
 
 class CommentSerializer(serializers.ModelSerializer):
@@ -25,3 +25,8 @@ class IssueSerializer(serializers.ModelSerializer):
             "deadline",
             "comments",
         ]
+
+class TagSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Tag
+        fields = "__all__"        
