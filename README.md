@@ -138,3 +138,44 @@ pytest -v
 ```
 
 The test suite covers authentication, permissions, issue creation, retrieval, updating, deletion, filtering and token generation.
+
+## Security
+
+### CSRF Protection
+All POST forms include Django's `{% csrf_token %}`.
+A POST request without a CSRF token returns HTTP 403.
+
+CSRF protection prevents unauthorized requests from external websites.
+
+### Environment Variables
+Sensitive settings are stored in the `.env` file:
+- SECRET_KEY
+- DEBUG
+- ALLOWED_HOSTS
+
+The `.env` file is added to `.gitignore`.
+
+### Secure Cookies
+The following settings are enabled:
+- SESSION_COOKIE_SECURE = True
+- SESSION_COOKIE_HTTPONLY = True
+- CSRF_COOKIE_SECURE = True
+
+### Security Middleware
+The project uses:
+- SecurityMiddleware
+- CsrfViewMiddleware
+- XFrameOptionsMiddleware
+
+### SQL Injection Protection
+SQL queries in sqlite_homework use parameterized queries with `?` placeholders.
+No unsafe SQL string concatenation was found.
+
+### Deployment Check
+Command: `python manage.py check --deploy`
+
+Two warnings remain:
+- W004: HSTS is not configured.
+- W008: HTTPS redirect is not enabled.
+
+These settings should be enabled after deploying the project with HTTPS.
