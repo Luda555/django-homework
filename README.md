@@ -93,3 +93,48 @@ Example:
 Open:
 
 http://127.0.0.1:8000/api/docs/
+
+## Authentication and Permissions
+
+The API uses Token Authentication provided by Django REST Framework.
+
+### Authentication
+
+To obtain an authentication token, send a POST request to:
+
+`/api/token/`
+
+Request body:
+- username
+- password
+
+Use the received token in the Authorization header:
+
+`Authorization: Token your_token`
+
+Unauthenticated users cannot access the API.
+
+### Permissions
+
+- Only authenticated users can access the API.
+- Users can view only their own issues.
+- Users can create, update and delete their own issues.
+- Users cannot modify issues created by other users.
+
+### API Documentation
+
+Swagger documentation is available at:
+
+`http://127.0.0.1:8000/api/docs/`
+
+### Automated Tests
+
+The project uses pytest and pytest-django.
+
+To run all tests:
+
+```bash
+pytest -v
+```
+
+The test suite covers authentication, permissions, issue creation, retrieval, updating, deletion, filtering and token generation.
