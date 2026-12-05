@@ -127,3 +127,7 @@ def register(request):
 @login_required
 def profile(request):
     return render(request, "study/profile.html")
+
+
+def about(request):
+    return render(request, "study/about.html")

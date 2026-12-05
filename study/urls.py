@@ -11,4 +11,5 @@ urlpatterns = [
     path("issues/<int:issue_id>/comment/", views.comment_create, name="comment_create"),
     path("register/", views.register, name="register"),
     path("profile/", views.profile, name="profile"),
+    path("about/", views.about, name="about"),
 ]
