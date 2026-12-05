@@ -6,3 +6,7 @@ __pycache__/
 
 media/
 staticfiles/
+# SQLAlchemy homework local files
+sqlalchemy_homework/.env
+sqlalchemy_homework/*.db
+sqlalchemy_homework/__pycache__/
