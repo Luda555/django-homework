@@ -4,6 +4,11 @@ from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.contrib.auth.forms import UserCreationForm
 from django.core.exceptions import PermissionDenied
+from rest_framework.views import APIView
+from rest_framework.response import Response
+from rest_framework import status
+from .serializers import IssueSerializer
+from drf_spectacular.utils import extend_schema
 
 from .models import Issue, Comment
 from .forms import IssueForm, CommentForm
@@ -127,3 +132,25 @@ def register(request):
 @login_required
 def profile(request):
     return render(request, "study/profile.html")
+
+
+class IssueListCreateAPIView(APIView):
+
+    @extend_schema(responses=IssueSerializer(many=True))
+    def get(self, request):
+        issues = Issue.objects.all()
+        serializer = IssueSerializer(issues, many=True)
+        return Response(serializer.data)
+
+    @extend_schema(
+        request=IssueSerializer,
+        responses={201: IssueSerializer}
+    )
+    def post(self, request):
+        serializer = IssueSerializer(data=request.data)
+
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data, status=status.HTTP_201_CREATED)
+
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
